@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityResource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://_combat/abilities/ability_resource.gd" id="1"]
+[resource]
+script = ExtResource("1")
+ability_name = "Marca de B'alam"
+description = "Marca al enemigo con el signo del jaguar. Dano en 6s y reduce defensa 20%."
+lineage = 0
+cost_sa = 25.0
+cost_vol = 0.0
+cooldown = 12.0
+postura_cost = 15.0
+damage_multiplier = 1.5
+cast_time = 0.5
+ability_range = 20.0
+effect_type = 1
+effect_duration = 6.0
+effect_value = 0.0

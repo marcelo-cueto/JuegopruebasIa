@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LootTable" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://_data/items/loot_table.gd" id="1"]
+[ext_resource type="Script" path="res://_data/items/loot_entry.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+entries = Array[ExtResource("2")]([
+	SubResource("LootEntry_no_drop"),
+	SubResource("LootEntry_weapon"),
+	SubResource("LootEntry_armor"),
+	SubResource("LootEntry_potion"),
+])
+
+[sub_resource type="Resource" id="LootEntry_no_drop"]
+script = ExtResource("2")
+weight = 40.0
+
+[sub_resource type="Resource" id="LootEntry_weapon"]
+script = ExtResource("2")
+item = ExtResource("3")
+weight = 15.0
+
+[sub_resource type="Resource" id="LootEntry_armor"]
+script = ExtResource("2")
+item = ExtResource("4")
+weight = 15.0
+
+[sub_resource type="Resource" id="LootEntry_potion"]
+script = ExtResource("2")
+item = ExtResource("5")
+weight = 30.0
+
+[ext_resource type="Resource" path="res://_data/items/weapon_common_01.tres" id="3"]
+[ext_resource type="Resource" path="res://_data/items/armor_common_01.tres" id="4"]
+[ext_resource type="Resource" path="res://_data/items/consumable_hp_small.tres" id="5"]

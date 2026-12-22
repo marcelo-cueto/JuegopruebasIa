@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityResource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://_combat/abilities/ability_resource.gd" id="1"]
+[resource]
+script = ExtResource("1")
+ability_name = "Muro de Kan"
+description = "Alza una linea de sangre que bloquea el paso y dana al cruzar."
+lineage = 0
+cost_sa = 35.0
+cost_vol = 0.0
+cooldown = 25.0
+postura_cost = 20.0
+damage_multiplier = 1.2
+cast_time = 0.6
+ability_range = 8.0
+effect_type = 6
+effect_duration = 8.0
+effect_value = 0.0

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://_data/items/item_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+item_id = "armor_common_01"
+item_name = "Tunica de Corteza"
+description = "Tunica reforzada con corteza de arbol de la selva de Kan."
+item_type = 1
+tier = 0
+stat_bonuses = {
+"max_hp": 30.0,
+"defense": 5.0
+}

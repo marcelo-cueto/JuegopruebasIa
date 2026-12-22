@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityResource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://_combat/abilities/ability_resource.gd" id="1"]
+[resource]
+script = ExtResource("1")
+ability_name = "Runa de Escarcha"
+description = "Disparo de hielo rapido. Dano medio."
+lineage = 1
+cost_sa = 0.0
+cost_vol = 8.0
+cooldown = 2.0
+postura_cost = 5.0
+damage_multiplier = 1.0
+cast_time = 0.1
+ability_range = 20.0
+effect_type = 0
+effect_duration = 0.0
+effect_value = 0.0

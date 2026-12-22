@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://_characters/itzael/itzael.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://_characters/npcs/test_enemy.tscn" id="2"]
+[ext_resource type="Resource" path="res://_data/enemies/test_enemy_stats.tres" id="3"]
+[ext_resource type="Script" path="res://_scenes/test_zone.gd" id="4"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh"]
+size = Vector2(30, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(30, 0.1, 30)
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.2, 0.25, 0.35, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.3, 0.3, 0.4, 1)
+
+[node name="TestZone" type="Node3D"]
+script = ExtResource("4")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.785398, -0.523599, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Ground"]
+collision_layer = 1
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground/StaticBody3D"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="Itzael" parent="." instance=ExtResource("1")]
+position = Vector3(0, 2, 0)
+
+[node name="Enemy1" parent="." instance=ExtResource("2")]
+position = Vector3(5, 2, 8)
+enemy_stats = ExtResource("3")
+
+[node name="Enemy2" parent="." instance=ExtResource("2")]
+position = Vector3(-4, 2, 6)
+enemy_stats = ExtResource("3")
+
+[node name="Enemy3" parent="." instance=ExtResource("2")]
+position = Vector3(0, 2, -7)
+enemy_stats = ExtResource("3")

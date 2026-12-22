@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://_data/items/item_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+item_id = "gloves_common_01"
+item_name = "Guantes de Cuero"
+description = "Guantes de cuero curtido. Mejoran el agarre del arma."
+item_type = 3
+tier = 0
+stat_bonuses = {
+"fuerza": 3.0,
+"destreza": 3.0
+}

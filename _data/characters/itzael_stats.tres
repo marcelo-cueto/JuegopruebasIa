@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CharacterStats" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://_data/characters/character_stats.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+max_hp = 300.0
+max_sa = 100.0
+max_vol = 100.0
+fuerza = 20.0
+destreza = 15.0
+magia = 25.0
+defense = 10.0
+level = 1

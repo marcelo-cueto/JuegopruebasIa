@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityResource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://_combat/abilities/ability_resource.gd" id="1"]
+[resource]
+script = ExtResource("1")
+ability_name = "Runa de Muro"
+description = "Barrera de hielo que absorbe dano (300 HP)."
+lineage = 1
+cost_sa = 0.0
+cost_vol = 18.0
+cooldown = 18.0
+postura_cost = 10.0
+damage_multiplier = 0.0
+cast_time = 0.3
+ability_range = 0.0
+effect_type = 4
+effect_duration = 12.0
+effect_value = 300.0

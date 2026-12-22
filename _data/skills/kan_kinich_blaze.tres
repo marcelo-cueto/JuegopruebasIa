@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityResource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://_combat/abilities/ability_resource.gd" id="1"]
+[resource]
+script = ExtResource("1")
+ability_name = "Llamarada de K'inich"
+description = "Desata la furia del dios sol. Dano masivo en area frontal."
+lineage = 0
+cost_sa = 80.0
+cost_vol = 0.0
+cooldown = 90.0
+postura_cost = 25.0
+damage_multiplier = 4.0
+cast_time = 1.0
+ability_range = 15.0
+effect_type = 7
+effect_duration = 0.0
+effect_value = 0.0

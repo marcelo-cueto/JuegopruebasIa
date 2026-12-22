@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityResource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://_combat/abilities/ability_resource.gd" id="1"]
+[resource]
+script = ExtResource("1")
+ability_name = "Flecha de K'aak'"
+description = "Disparo de fuego rapido. Dano bajo."
+lineage = 0
+cost_sa = 15.0
+cost_vol = 0.0
+cooldown = 4.0
+postura_cost = 5.0
+damage_multiplier = 0.8
+cast_time = 0.3
+ability_range = 25.0
+effect_type = 0
+effect_duration = 0.0
+effect_value = 0.0

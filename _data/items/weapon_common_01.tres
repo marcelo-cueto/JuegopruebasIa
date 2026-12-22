@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://_data/items/item_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+item_id = "weapon_common_01"
+item_name = "Espada de Hueso"
+description = "Una espada tallada de hueso de jaguar. Basica pero confiable."
+item_type = 0
+tier = 0
+stat_bonuses = {
+"fuerza": 5.0,
+"destreza": 2.0
+}

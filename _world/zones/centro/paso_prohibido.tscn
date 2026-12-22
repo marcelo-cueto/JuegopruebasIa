@@ -1,0 +1,190 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://_world/zones/centro/paso_prohibido.gd" id="1"]
+[ext_resource type="PackedScene" path="res://_art/models/map_paso_prohibido.glb" id="2"]
+[ext_resource type="PackedScene" path="res://_characters/itzael/itzael.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://_characters/veit/veit.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://_art/models/char_guardia_kan.glb" id="5"]
+[ext_resource type="PackedScene" path="res://_art/models/char_guardia_vrir.glb" id="6"]
+[ext_resource type="PackedScene" path="res://_ui/hud/dialogue_hud.tscn" id="7"]
+[ext_resource type="Script" path="res://_world/shared/interactable.gd" id="8"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.06, 0.08, 0.15, 1)
+sky_horizon_color = Color(0.24, 0.18, 0.26, 1)
+ground_bottom_color = Color(0.05, 0.06, 0.08, 1)
+ground_horizon_color = Color(0.18, 0.16, 0.20, 1)
+sky_energy_multiplier = 1.2
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 3
+ambient_light_energy = 0.55
+tonemap_mode = 3
+tonemap_exposure = 1.1
+ssao_enabled = true
+ssao_radius = 1.2
+ssao_intensity = 1.8
+ssil_enabled = true
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.15
+fog_enabled = true
+fog_light_color = Color(0.22, 0.24, 0.30, 1)
+fog_density = 0.014
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.018
+volumetric_fog_albedo = Color(0.32, 0.34, 0.42, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_exit"]
+size = Vector3(6.0, 4.0, 2.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bound_ns"]
+size = Vector3(44.0, 12.0, 2.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bound_ew"]
+size = Vector3(2.0, 12.0, 44.0)
+
+[node name="PasoProhibido" type="Node3D"]
+script = ExtResource("1")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="LunaSangreLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 14, 0)
+light_color = Color(1, 0.56, 0.42, 1)
+light_energy = 1.35
+shadow_enabled = true
+shadow_blur = 1.5
+
+[node name="LunaHieloLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.25, -0.433013, 0, 0.866025, -0.5, 0.5, -0.433013, -0.75, 0, 14, 0)
+light_color = Color(0.58, 0.82, 1, 1)
+light_energy = 1.05
+shadow_enabled = false
+
+[node name="BrazierKanW" type="OmniLight3D" parent="."]
+position = Vector3(-4.2, 1.5, 2.5)
+light_color = Color(1, 0.42, 0.18, 1)
+light_energy = 2.5
+omni_range = 7.0
+
+[node name="BrazierKanE" type="OmniLight3D" parent="."]
+position = Vector3(4.2, 1.5, 2.5)
+light_color = Color(1, 0.42, 0.18, 1)
+light_energy = 2.5
+omni_range = 7.0
+
+[node name="BrazierVrirW" type="OmniLight3D" parent="."]
+position = Vector3(-4.2, 1.5, -2.5)
+light_color = Color(0.28, 0.76, 1, 1)
+light_energy = 2.5
+omni_range = 7.0
+
+[node name="BrazierVrirE" type="OmniLight3D" parent="."]
+position = Vector3(4.2, 1.5, -2.5)
+light_color = Color(0.28, 0.76, 1, 1)
+light_energy = 2.5
+omni_range = 7.0
+
+[node name="ThirdSymbolLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 9.4, 2.5)
+light_color = Color(1, 0.85, 0.42, 1)
+light_energy = 0.4
+omni_range = 14.0
+
+[node name="IntroCamera" type="Camera3D" parent="."]
+position = Vector3(0, 11.5, 11.5)
+fov = 70.0
+
+[node name="MapModel" parent="." instance=ExtResource("2")]
+
+[node name="Itzael" parent="." instance=ExtResource("3")]
+position = Vector3(0, 0.5, 8.5)
+
+[node name="Veit" parent="." instance=ExtResource("4")]
+position = Vector3(2.2, 0.5, 6.2)
+
+[node name="GuardiaKan" parent="." instance=ExtResource("5")]
+position = Vector3(-2.6, 0.1, 4.2)
+
+[node name="GuardiaVrir" parent="." instance=ExtResource("6")]
+position = Vector3(2.4, 0.05, -4.2)
+
+[node name="DialogueHUD" parent="." instance=ExtResource("7")]
+
+[node name="Interactable_AltarKan" type="Area3D" parent="."]
+position = Vector3(-8.5, 1.5, 10.5)
+script = ExtResource("8")
+prompt_text = "[F] Inspeccionar Altar Kan"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable_AltarKan"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Interactable_EstelaVrir" type="Area3D" parent="."]
+position = Vector3(-8.0, 1.5, -9.5)
+script = ExtResource("8")
+prompt_text = "[F] Leer Estela Runica Vrir"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable_EstelaVrir"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Interactable_SelloKan" type="Area3D" parent="."]
+position = Vector3(-4.2, 1.2, 2.5)
+script = ExtResource("8")
+prompt_text = "[F] Activar Brasero Kan"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable_SelloKan"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Interactable_SelloVrir" type="Area3D" parent="."]
+position = Vector3(-4.2, 1.2, -2.5)
+script = ExtResource("8")
+prompt_text = "[F] Grabar Runa en Brasero Vrir"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable_SelloVrir"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="Interactable_GuardiaKan" type="Area3D" parent="."]
+position = Vector3(-2.6, 1.0, 4.2)
+script = ExtResource("8")
+prompt_text = "[F] Hablar con Guardia de Kan"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactable_GuardiaKan"]
+shape = SubResource("SphereShape3D_interact")
+
+[node name="NorthExitZone" type="Area3D" parent="."]
+position = Vector3(0, 1.5, -7.5)
+collision_layer = 0
+collision_mask = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NorthExitZone"]
+shape = SubResource("BoxShape3D_exit")
+
+[node name="MapBounds" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="BoundSouth" type="CollisionShape3D" parent="MapBounds"]
+position = Vector3(0, 4, 20.5)
+shape = SubResource("BoxShape3D_bound_ns")
+
+[node name="BoundNorth" type="CollisionShape3D" parent="MapBounds"]
+position = Vector3(0, 4, -20.5)
+shape = SubResource("BoxShape3D_bound_ns")
+
+[node name="BoundWest" type="CollisionShape3D" parent="MapBounds"]
+position = Vector3(-20.5, 4, 0)
+shape = SubResource("BoxShape3D_bound_ew")
+
+[node name="BoundEast" type="CollisionShape3D" parent="MapBounds"]
+position = Vector3(20.5, 4, 0)
+shape = SubResource("BoxShape3D_bound_ew")

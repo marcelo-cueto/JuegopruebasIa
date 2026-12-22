@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://_characters/itzael/itzael_controller.gd" id="1"]
+[ext_resource type="Script" path="res://_combat/combat_component.gd" id="2"]
+[ext_resource type="Script" path="res://_combat/arena/hitbox.gd" id="3"]
+[ext_resource type="Script" path="res://_data/items/inventory.gd" id="4"]
+[ext_resource type="PackedScene" path="res://_art/models/char_itzael.glb" id="5"]
+[ext_resource type="Script" path="res://_art/vfx/movement_vfx.gd" id="6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D"]
+radius = 0.38
+height = 1.78
+
+[node name="Itzael" type="CharacterBody3D" groups=["player"]]
+collision_layer = 1
+collision_mask = 1
+script = ExtResource("1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D")
+position = Vector3(0, 0.89, 0)
+
+[node name="Model" parent="." instance=ExtResource("5")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="MovementVFX" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+position = Vector3(0, 1.5, 0)
+rotation = Vector3(-0.523599, 0, 0)
+spring_length = 5.0
+margin = 0.2
+collision_mask = 1
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+position = Vector3(0, 0.3, 0)
+fov = 70.0
+
+[node name="CombatComponent" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="Hitbox" type="Area3D" parent="."]
+script = ExtResource("3")
+monitoring = false
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+
+[node name="AnimationTree" type="AnimationTree" parent="."]

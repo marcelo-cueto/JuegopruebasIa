@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityResource" load_steps=2 format=3]
+[ext_resource type="Script" path="res://_combat/abilities/ability_resource.gd" id="1"]
+[resource]
+script = ExtResource("1")
+ability_name = "Runa de Hielo"
+description = "Grabado de escarcha en cono. Congela enemigos 2s."
+lineage = 1
+cost_sa = 0.0
+cost_vol = 15.0
+cooldown = 15.0
+postura_cost = 10.0
+damage_multiplier = 0.5
+cast_time = 0.3
+ability_range = 6.0
+effect_type = 5
+effect_duration = 2.0
+effect_value = 0.0

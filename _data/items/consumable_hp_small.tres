@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://_data/items/item_resource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+item_id = "consumable_hp_small"
+item_name = "Pocion de Vida (P)"
+description = "Restaura 30% de la vida maxima."
+item_type = 5
+tier = 0
+stackable = true
+max_stack = 10
+heal_amount = 0.3
